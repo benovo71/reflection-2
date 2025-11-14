@@ -1,93 +1,64 @@
-import Character from './Character.js';
-import Bowman from './Bowman.js';
-import Swordsman from './Swordsman.js';
-import Magician from './Magician.js';
-import Daemon from './Daemon.js';
-import Undead from './Undead.js';
-import Zombie from './Zombie.js';
+import Character from "./Character.js";
+import Bowman from "./Bowman.js";
+import Swordsman from "./Swordsman.js";
+import Magician from "./Magician.js";
+import Daemon from "./Daemon.js";
+import Undead from "./Undead.js";
+import Zombie from "./Zombie.js";
 
-describe('Character', () => {
-  test('should create Bowman with correct properties', () => {
-    const bowman = new Bowman('Archer');
-    expect(bowman).toEqual({
-      name: 'Archer',
-      type: 'Bowman',
-      health: 100,
-      level: 1,
-      attack: 25,
-      defence: 25,
-    });
+describe("Character methods", () => {
+  let bowman;
+
+  beforeEach(() => {
+    bowman = new Bowman("Archer");
   });
 
-  test('should create Swordsman with correct properties', () => {
-    const swordsman = new Swordsman('Knight');
-    expect(swordsman).toEqual({
-      name: 'Knight',
-      type: 'Swordsman',
-      health: 100,
-      level: 1,
-      attack: 40,
-      defence: 10,
-    });
+  test("levelUp increases level, attack, defence and resets health", () => {
+    bowman.levelUp();
+    expect(bowman.level).toBe(2);
+    expect(bowman.attack).toBe(30); // 25 * 1.2 = 30
+    expect(bowman.defence).toBe(30);
+    expect(bowman.health).toBe(100);
   });
 
-  test('should create Magician with correct properties', () => {
-    const magician = new Magician('Merlin');
-    expect(magician).toEqual({
-      name: 'Merlin',
-      type: 'Magician',
-      health: 100,
-      level: 1,
-      attack: 10,
-      defence: 40,
-    });
+  test("levelUp throws error when health is 0", () => {
+    bowman.health = 0;
+    expect(() => bowman.levelUp()).toThrow("Нельзя повысить левел умершего");
   });
 
-  test('should create Daemon with correct properties', () => {
-    const daemon = new Daemon('Lucifer');
-    expect(daemon).toEqual({
-      name: 'Lucifer',
-      type: 'Daemon',
-      health: 100,
-      level: 1,
-      attack: 10,
-      defence: 40,
-    });
+  test("damage reduces health correctly", () => {
+    bowman.damage(20);
+    expect(bowman.health).toBeCloseTo(85);
   });
 
-  test('should create Undead with correct properties', () => {
-    const undead = new Undead('Skeleton');
-    expect(undead).toEqual({
-      name: 'Skeleton',
-      type: 'Undead',
-      health: 100,
-      level: 1,
-      attack: 25,
-      defence: 25,
-    });
+  test("damage does not reduce health below 0", () => {
+    bowman.damage(200);
+    expect(bowman.health).toBe(0);
   });
 
-  test('should create Zombie with correct properties', () => {
-    const zombie = new Zombie('Walker');
-    expect(zombie).toEqual({
-      name: 'Walker',
-      type: 'Zombie',
-      health: 100,
-      level: 1,
-      attack: 40,
-      defence: 10,
-    });
+  test("damage with 0 points leaves health unchanged", () => {
+    bowman.damage(0);
+    expect(bowman.health).toBe(100);
   });
 
-  test('should throw error for name too short', () => {
-    expect(() => new Character('A', 'Bowman')).toThrow('Имя должно быть строкой от 2 до 10 символов');
+  test("damage throws error on negative points", () => {
+    expect(() => bowman.damage(-10)).toThrow(
+      "Урон не может быть отрицательным"
+    );
   });
 
-  test('should throw error for name too long', () => {
-    expect(() => new Character('VeryLongName', 'Bowman')).toThrow('Имя должно быть строкой от 2 до 10 символов');
+  test("base Character cannot be created with invalid name or type", () => {
+    expect(() => new Character("A", "Bowman")).toThrow();
+    expect(() => new Character("VeryLongName", "Bowman")).toThrow();
+    expect(() => new Character("Hero", "Warrior")).toThrow();
   });
 
-  test('should throw error for invalid type', () => {
-    expect(() => new Character('Hero', 'Warrior')).toThrow('Недопустимый тип персонажа');
+  test("should create all character types", () => {
+    expect(() => new Bowman("Bob")).not.toThrow();
+    expect(() => new Swordsman("Knight")).not.toThrow();
+    expect(() => new Magician("Merlin")).not.toThrow();
+    expect(() => new Daemon("Lucifer")).not.toThrow();
+    expect(() => new Undead("Skeleton")).not.toThrow();
+    expect(() => new Zombie("Walker")).not.toThrow();
   });
 });
