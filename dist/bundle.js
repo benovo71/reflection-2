@@ -10,23 +10,23 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
+/***/ "./src/attacks.js":
+/*!************************!*\
+  !*** ./src/attacks.js ***!
+  \************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   getSpecialAttacks: () => (/* binding */ getSpecialAttacks)\n/* harmony export */ });\nfunction getSpecialAttacks(character) {\r\n  const { special = [] } = character;\r\n\r\n  return special.map(({ id, name, icon, description = 'Описание недоступно' }) => ({\r\n    id,\r\n    name,\r\n    icon,\r\n    description,\r\n  }));\r\n}\n\n//# sourceURL=webpack://reflection/./src/attacks.js?\n}");
+
+/***/ }),
+
 /***/ "./src/index.js":
 /*!**********************!*\
   !*** ./src/index.js ***!
   \**********************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _order_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./order.js */ \"./src/order.js\");\n\r\n\r\nconst obj = { name: \"мечник\", health: 10, level: 2, attack: 80, defence: 40 };\r\nconst result = (0,_order_js__WEBPACK_IMPORTED_MODULE_0__.orderByProps)(obj, [\"name\", \"level\"]);\r\nconsole.log(result);\r\n\n\n//# sourceURL=webpack://reflection/./src/index.js?\n}");
-
-/***/ }),
-
-/***/ "./src/order.js":
-/*!**********************!*\
-  !*** ./src/order.js ***!
-  \**********************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   orderByProps: () => (/* binding */ orderByProps)\n/* harmony export */ });\nfunction orderByProps(obj, order = []) {\r\n  const result = [];\r\n  const usedKeys = new Set();\r\n\r\n  for (const key of order) {\r\n    if (key in obj) {\r\n      result.push({ key: key, value: obj[key] });\r\n      usedKeys.add(key);\r\n    }\r\n  }\r\n\r\n  const restKeys = [];\r\n  for (const key in obj) {\r\n    if (Object.hasOwn(obj, key) && !usedKeys.has(key)) {\r\n      restKeys.push(key);\r\n    }\r\n  }\r\n\r\n  restKeys.sort();\r\n\r\n  for (const key of restKeys) {\r\n    result.push({ key: key, value: obj[key] });\r\n  }\r\n\r\n  return result;\r\n}\n\n//# sourceURL=webpack://reflection/./src/order.js?\n}");
+eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var _attacks_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./attacks.js */ \"./src/attacks.js\");\n\r\n\n\n//# sourceURL=webpack://reflection/./src/index.js?\n}");
 
 /***/ })
 
