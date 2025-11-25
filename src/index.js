@@ -1,3 +1,5 @@
-import Bowman from './Bowman.js';
+import { orderByProps } from "./order.js";
 
-console.log('Character created:', new Bowman('Test'));
+const obj = { name: "мечник", health: 10, level: 2, attack: 80, defence: 40 };
+const result = orderByProps(obj, ["name", "level"]);
+console.log(result);
